@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12304a">
+<meta name="description" content="Sahidul App - attendance, maintenance reports, notes and mechanical tools">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>Sahidul App</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">⚙</div><div><h1>Sahidul App</h1><p data-i18n="subtitle">অফিস ও মেকানিক্যাল মেইনটেন্যান্স</p></div></div>
+  <div class="top-actions"><select id="language" aria-label="Language"><option value="bn">বাংলা</option><option value="en">English</option></select><span class="offline" id="connection">● Offline-ready</span></div>
+</header>
+<div class="app-shell">
+  <nav class="sidebar" aria-label="Main navigation">
+    <button class="nav active" data-page="dashboard">⌂ <span data-i18n="dashboard">ড্যাশবোর্ড</span></button>
+    <button class="nav" data-page="attendance">◷ <span data-i18n="attendance">অ্যাটেনডেন্স</span></button>
+    <button class="nav" data-page="reports">▤ <span data-i18n="reports">কাজের রিপোর্ট</span></button>
+    <button class="nav" data-page="notes">✎ <span data-i18n="notes">নোটবুক</span></button>
+    <button class="nav" data-page="tools">🔧 <span data-i18n="tools">মেকানিক্যাল টুলস</span></button>
+  </nav>
+  <main>
+    <section class="page active" id="page-dashboard">
+      <div class="welcome"><div><p class="eyebrow" data-i18n="workspace">PERSONAL WORKSPACE</p><h2 data-i18n="welcome">স্বাগতম, শহীদুল!</h2><p data-i18n="welcomeText">তোমার হাজিরা, কাজ ও টেকনিক্যাল নোট এক জায়গায় রাখো।</p></div><div class="today" id="today"></div></div>
+      <div class="stats">
+        <article class="stat"><span>◷</span><p data-i18n="monthAttendance">এই মাসে উপস্থিতি</p><strong id="statAttendance">0</strong></article>
+        <article class="stat"><span>▤</span><p data-i18n="totalReports">কাজের রিপোর্ট</p><strong id="statReports">0</strong></article>
+        <article class="stat"><span>✎</span><p data-i18n="savedNotes">সংরক্ষিত নোট</p><strong id="statNotes">0</strong></article>
+      </div>
+      <div class="section-head"><h3 data-i18n="quickActions">দ্রুত কাজ</h3></div>
+      <div class="quick-grid">
+        <button class="quick" data-goto="attendance"><span>🕒</span><b data-i18n="markAttendance">আজকের হাজিরা</b><small data-i18n="markAttendanceDesc">ডিউটি শুরু/শেষ রেকর্ড করো</small></button>
+        <button class="quick" data-goto="reports"><span>🛠️</span><b data-i18n="newReport">নতুন কাজের রিপোর্ট</b><small data-i18n="newReportDesc">সমস্যা, সমাধান ও ছবি যোগ করো</small></button>
+        <button class="quick" data-goto="notes"><span>📝</span><b data-i18n="newNote">দ্রুত নোট</b><small data-i18n="newNoteDesc">পরের শিফটের জন্য লিখে রাখো</small></button>
+        <button class="quick" data-goto="tools"><span>🔩</span><b data-i18n="findTool">টুল খুঁজুন</b><small data-i18n="findToolDesc">নাম বা ক্যাটাগরি দিয়ে খোঁজো</small></button>
+      </div>
+      <div class="section-head"><h3 data-i18n="recentActivity">সাম্প্রতিক কাজ</h3></div><div id="recent" class="list-card empty" data-i18n="nothingYet">এখনো কোনো রেকর্ড নেই। শুরু করতে উপরের একটি অপশন বেছে নাও।</div>
+      <p class="notice" data-i18n="localNotice">এই প্রোটোটাইপের তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়। সহকর্মীদের মধ্যে সিঙ্কের জন্য সার্ভার ও লগইন যুক্ত করতে হবে।</p>
+    </section>
+    <section class="page" id="page-attendance">
+      <div class="page-title"><div><p class="eyebrow" data-i18n="dailyRecord">DAILY RECORD</p><h2 data-i18n="attendanceTitle">দৈনিক অ্যাটেনডেন্স</h2></div></div>
+      <form id="attendanceForm" class="panel form-grid">
+        <label><span data-i18n="date">তারিখ</span><input id="attDate" type="date" required></label>
+        <label><span data-i18n="status">অবস্থা</span><select id="attStatus"><option value="Present" data-i18n="present">উপস্থিত</option><option value="Leave" data-i18n="leave">ছুটি</option><option value="Absent" data-i18n="absent">অনুপস্থিত</option></select></label>
+        <label><span data-i18n="startTime">ডিউটি শুরু</span><input id="attStart" type="time"></label>
+        <label><span data-i18n="endTime">ডিউটি শেষ</span><input id="attEnd" type="time"></label>
+        <label class="wide"><span data-i18n="attendanceNote">নোট (ঐচ্ছিক)</span><input id="attNote" placeholder="যেমন: নাইট শিফট / Shift details"></label>
+        <button class="primary wide" type="submit" data-i18n="saveAttendance">হাজিরা সংরক্ষণ</button>
+      </form>
+      <div class="section-head"><h3 data-i18n="attendanceHistory">হাজিরার ইতিহাস</h3><button class="outline" id="exportAttendance" data-i18n="exportCsv">CSV ডাউনলোড</button></div>
+      <div id="attendanceList" class="record-list"></div>
+    </section>
+    <section class="page" id="page-reports">
+      <div class="page-title"><div><p class="eyebrow">MAINTENANCE LOG</p><h2 data-i18n="reportsTitle">কাজের রিপোর্ট</h2></div></div>
+      <form id="reportForm" class="panel form-grid">
+        <label><span data-i18n="workDate">কাজের তারিখ</span><input id="reportDate" type="date" required></label>
+        <label><span data-i18n="machine">মেশিন/এরিয়া</span><input id="machine" required placeholder="যেমন: Overhead Crane"></label>
+        <label class="wide"><span data-i18n="workTitle">কাজের শিরোনাম</span><input id="workTitle" required placeholder="যেমন: Gearbox inspection"></label>
+        <label class="wide"><span data-i18n="problem">সমস্যা / পর্যবেক্ষণ</span><textarea id="problem" rows="3" placeholder="কী সমস্যা দেখা গেছে?"></textarea></label>
+        <label class="wide"><span data-i18n="solution">কাজ ও সমাধানের বিবরণ</span><textarea id="solution" rows="4" placeholder="কী কাজ করেছ, কীভাবে সমাধান করেছ..."></textarea></label>
+        <label><span data-i18n="usedTools">ব্যবহৃত টুলস/পার্টস</span><input id="usedTools" placeholder="Spanner, bearing..."></label>
+        <label><span data-i18n="workStatus">অবস্থা</span><select id="workStatus"><option value="Completed" data-i18n="completed">সম্পন্ন</option><option value="In progress" data-i18n="inProgress">চলমান</option><option value="Pending" data-i18n="pending">বাকি</option></select></label>
+        <label class="wide"><span data-i18n="photos">কাজের ছবি (এক বা একাধিক)</span><input id="reportPhotos" type="file" accept="image/*" multiple><small data-i18n="photoHint">ছবি এই ডিভাইসে রাখা হবে; বড় ছবি বেশি স্টোরেজ ব্যবহার করতে পারে।</small></label>
+        <label class="wide"><span data-i18n="sideNote">এই কাজের পাশে নোট</span><textarea id="reportNote" rows="2" placeholder="পরের শিফটের জন্য নোট..."></textarea></label>
+        <button class="primary wide" type="submit" data-i18n="saveReport">রিপোর্ট সংরক্ষণ</button>
+      </form>
+      <div class="section-head"><h3 data-i18n="allReports">সব রিপোর্ট</h3><input id="reportSearch" class="search" placeholder="মেশিন বা কাজ খুঁজুন..."></div>
+      <div id="reportList" class="record-list"></div>
+    </section>
+    <section class="page" id="page-notes">
+      <div class="page-title"><div><p class="eyebrow">PERSONAL NOTEBOOK</p><h2 data-i18n="notesTitle">নোটবুক</h2></div></div>
+      <form id="noteForm" class="panel form-grid">
+        <label class="wide"><span data-i18n="noteTitle">নোটের শিরোনাম</span><input id="noteTitle" required placeholder="যেমন: আগামী শিফটের কাজ"></label>
+        <label class="wide"><span data-i18n="noteBody">নোট</span><textarea id="noteBody" rows="5" required placeholder="এখানে লিখে রাখো..."></textarea></label>
+        <button class="primary wide" type="submit" data-i18n="saveNote">নোট সংরক্ষণ</button>
+      </form>
+      <div id="noteList" class="record-list"></div>
+    </section>
+    <section class="page" id="page-tools">
+      <div class="page-title"><div><p class="eyebrow">MECHANICAL REFERENCE</p><h2 data-i18n="toolsTitle">মেকানিক্যাল টুলস</h2></div></div>
+      <input id="toolSearch" class="search full-search" placeholder="টুলের নাম বা ক্যাটাগরি খুঁজুন...">
+      <div id="toolGrid" class="tool-grid"></div>
+      <p class="notice" data-i18n="toolNotice">এগুলো প্রাথমিক রেফারেন্স কার্ড। পরের সংস্করণে নির্দিষ্ট টুলের নিজস্ব ছবি, ব্যবহার ও নিরাপত্তা নির্দেশনা যোগ করা যাবে।</p>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
